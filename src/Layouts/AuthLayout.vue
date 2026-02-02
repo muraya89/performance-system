@@ -16,9 +16,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="h-screen">
+  <div class="h-screen container" style="margin: auto;">
     <Header />
-    <div class="container mx-auto">
+    <div class=" p-10 rounded border border-gray-200 max-w-125" style="margin: 200px auto;">
       <slot />
     </div>
   </div>

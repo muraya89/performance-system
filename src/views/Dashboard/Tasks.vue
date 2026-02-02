@@ -12,7 +12,6 @@ const task = ref()
 const headers = ref([
     { label: 'Title', key: 'title' },
     { label: 'Description', key: 'description' },
-    { label: 'Assignee', key: 'assigned_to' },
     { label: 'Status', key: 'status' },
     { label: 'Deadline', key: 'deadline' },
     { label: 'Action', key: 'action' },
@@ -67,12 +66,15 @@ onMounted(() => {
 
 <template>
     <DashboardLayout>
-        <div class="flex flex-col" style="width: 100%;">
-            <div>
-                <button @click="openDialog" class="bg-blue-400 rounded-lg px-4 text-white cursor-pointer">Add Task</button>
+        <div class="flex flex-col pr-20" style="width: 100%;">
+            <span class="text-bold">
+                Task Entries
+            </span>
+
+            <div class="text-right">
+                    <button @click="openDialog" class="bg-blue-400 rounded-lg px-4 text-white cursor-pointer">Add Task</button>
             </div>
 
-            Task Entries
             <div class="marketer-table-component pt-4">
                 <Table :headers="headers" :table_content="tasks">
                     <template #column-user.name="{ row }">{{ row }}</template>

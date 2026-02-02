@@ -29,6 +29,21 @@ const router = createRouter({
       name: 'tasks',
       component:()=> import('../views/Dashboard/Tasks.vue')
     },
+    {
+      path: '/admin/home',
+      name: 'admin-home',
+      component:()=> import('../views/Dashboard/Admin/Home.vue')
+    },
+    {
+      path: '/admin/users',
+      name: 'admin-users',
+      component:()=> import('../views/Dashboard/Admin/Users.vue')
+    },
+    {
+      path: '/admin/tasks',
+      name: 'admin-tasks',
+      component:()=> import('../views/Dashboard/Admin/Tasks.vue')
+    },
   ],
 })
 

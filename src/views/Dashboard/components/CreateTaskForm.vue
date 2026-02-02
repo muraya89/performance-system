@@ -33,7 +33,7 @@ function submitTask() {
   }
 
     // emit to parent to handle adding the task
-  props.task=== null ? emit('task-created', newTask):newTask.
+  !props.task.id ? emit('task-created', newTask):newTask.
     id= id.value, emit('task-updated', newTask)
   
 
@@ -45,11 +45,13 @@ function submitTask() {
 }
 
 watch(() => props.task, (newTask, oldTask) => {
+    console.log(newTask.id)
+    if(newTask.id){
     taskName.value = newTask.title
     assignedTo.value = props.employees.find(item=> item.id === newTask.assigned_to)
     deadline.value = newTask.deadline
     description.value = newTask.description
-    id.value = newTask.id
+    id.value = newTask.id}
 },
   { deep: true, immediate: true })
 
@@ -85,7 +87,7 @@ watch(() => props.task, (newTask, oldTask) => {
     </div>
 
     <button type="submit" class="w-full bg-blue-400 hover:bg-blue-500 text-white font-semibold py-2 rounded-lg transition-colors">
-      {{ task=== null ? 'Create Task': 'Update Task' }}
+      {{ !task.id ? 'Create Task': 'Update Task' }}
     </button>
   </form>
 </template>

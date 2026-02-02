@@ -1,6 +1,5 @@
 <script setup>
 import AuthLayout from '../../Layouts/AuthLayout.vue'
-import TextInput from '../../components/Shared/TextInput.vue'
 import InputLabel from '../../components/Shared/InputLabel.vue'
 import PrimaryButton from '@/components/Shared/PrimaryButton.vue'
 import { useForm, useField } from 'vee-validate'
@@ -42,7 +41,10 @@ const submitForm = handleSubmit(async (values) =>
     localStorage.setItem('auth_token', data.value.token)
     localStorage.setItem('user', JSON.stringify(data.value.user))
     localStorage.setItem('user_role', data.value.user.role)
-    router.push('/home')
+     if (data.value.user.role === 'admin') router.push('/admin/home')
+    if (data.value.user.role === 'supervisor') router.push('/supervisor-dashboard')
+    if (data.value.user.role === 'employee') router.push('/home')
+
   }
 })
 </script>
@@ -50,49 +52,24 @@ const submitForm = handleSubmit(async (values) =>
 <template>
   <main>
     <AuthLayout>
-      <div class="mx-auto">
+      <div class="" style="margin: auto">
+        <div class="text-center">PERFORMANCE SYSTEM</div>
         <form @submit="submitForm">
           <div>
             <InputLabel for="email" value="Email" />
-
-            <TextInput
-              id="email"
-              type="email"
-              class="mt-1 block w-full"
-              v-model="email"
-              required
-              autofocus
-              autocomplete="username"
-            />
-
-            <!-- <InputError class="mt-2" :message="form.errors.email" /> -->
+             <input type="email" v-model="email" class="border p-2 rounded w-full" />
+            <p class="text-red-500 text-sm">{{ errors.email }}</p>
           </div>
 
-          <div class="mt-4">
+          <div class="mt-4" style="margin-top: 30px;">
             <InputLabel for="password" value="Password" />
-
-            <TextInput
-              id="password"
-              type="password"
-              class="mt-1 block w-full"
-              v-model="password"
-              required
-              autocomplete="current-password"
-            />
-
-            <!-- <InputError class="mt-2" :message="form.errors.password" /> -->
+            <input type="password" v-model="password" class="border p-2 rounded w-full" />
+            <p class="text-red-500 text-sm">{{ errors.password }}</p>
           </div>
 
-          <div class="mt-4 flex items-center justify-end">
-            <router-link :to="{ name: 'register' }">Register</router-link>
-
-            <PrimaryButton
-              class="ms-4"
-              :class="{ 'opacity-25': processing }"
-              :disabled="processing"
-            >
-              Log in
-            </PrimaryButton>
+          <div class="mt-4 flex items-center justify-end" style="margin-top: 30px;">
+            Not a member?<router-link :to="{ name: 'register' }" style="margin-right: 20px;" class="text-red-700 pl-2">Register</router-link>
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">Login</button>
           </div>
         </form>
       </div>

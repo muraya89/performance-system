@@ -21,12 +21,14 @@ const loadTodayEntry = async () => {
   }).json()
   todaysEntry.value = data.value.data
 }
+
 const loadTimeEntries = async () => {
     const { data, error } = await useMyFetch('/time-entries', {
     method: 'GET',
   }).json()
   time_entries.value = data.value.data   
 }
+
 const clockIn = async () => {
     const { data, error } = await useMyFetch('/clock-in', {
     method: 'POST',
@@ -56,7 +58,7 @@ const clockOut = async() => {
     <div class="marketer-table-component pt-4">
         
         <Table :headers="headers" :table_content="time_entries">
-             <template #column-user.name="{ row }">{{ row }}</template>
+            <template #column-user.name="{ row }">{{ row }}</template>
         </Table>
     </div>
 </template>
