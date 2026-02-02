@@ -1,19 +1,55 @@
 @import './base.css';
 
+@import "tailwindcss";
+
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
   font-weight: normal;
 }
 
-a,
+/* a,
 .green {
   text-decoration: none;
   color: hsla(160, 100%, 37%, 1);
   transition: 0.4s;
   padding: 3px;
-}
+} */
+ 
+        .marketer-table-component{
+            width: 100%;
+            .primary-table tr,
+            .primary-table td,
+            .primary-table th {
+                border: none !important;
+            }
+            .primary-table.table-striped tbody tr:nth-of-type(odd) {
+                background-color: #ffffff;
+            }
+
+            .primary-table.table-striped tbody tr:nth-of-type(even) {
+                background-color: #F8FAFC !important;
+            }
+            .primary-table thead tr,
+            .primary-table tbody tr {
+                border-radius: 6px;
+            }
+             .primary-table thead tr,{
+                background: #F8FAFC !important;
+             }
+
+            .primary-table thead tr th:first-child,
+            .primary-table tbody tr td:first-child {
+                border-top-left-radius: 6px;
+                border-bottom-left-radius: 6px;
+                padding-left: 20px !important;
+            }
+
+            .primary-table thead tr th:last-child,
+            .primary-table tbody tr td:last-child {
+                border-top-right-radius: 6px;
+                border-bottom-right-radius: 6px;
+            }
+        }
+
 
 @media (hover: hover) {
   a:hover {
@@ -22,14 +58,7 @@ a,
 }
 
 @media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
-
   #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+    font-size: 18px;
   }
 }
