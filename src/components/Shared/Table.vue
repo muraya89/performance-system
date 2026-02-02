@@ -35,7 +35,6 @@ const props = defineProps({
                         <td class="text-black pl-12 fs-14" v-for="(key,index) in Object.values(headers)" :key="index">
                             <slot :name="`column-${key.key}`" :row="row" :value="row[key]">
                                 <div class="d-flex">
-                                    <img :src="row.image" alt="" v-if="row.image && index === 0" style="width: 36px; height: 36px;" class="align-self-center mx-2"/>
                                     <div class="d-flex flex-column p-2">
                                         {{ row[key.key] }}
                                     </div>

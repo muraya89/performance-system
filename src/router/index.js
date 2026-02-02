@@ -24,6 +24,11 @@ const router = createRouter({
       name: 'home',
       component:()=> import('../views/Dashboard/Home.vue')
     },
+    {
+      path: '/tasks',
+      name: 'tasks',
+      component:()=> import('../views/Dashboard/Tasks.vue')
+    },
   ],
 })
 

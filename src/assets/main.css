@@ -14,41 +14,50 @@
   padding: 3px;
 } */
  
-        .marketer-table-component{
-            width: 100%;
-            .primary-table tr,
-            .primary-table td,
-            .primary-table th {
-                border: none !important;
-            }
-            .primary-table.table-striped tbody tr:nth-of-type(odd) {
-                background-color: #ffffff;
-            }
+.marketer-table-component {
+    width: 100%;
+}
 
-            .primary-table.table-striped tbody tr:nth-of-type(even) {
-                background-color: #F8FAFC !important;
-            }
-            .primary-table thead tr,
-            .primary-table tbody tr {
-                border-radius: 6px;
-            }
-             .primary-table thead tr,{
-                background: #F8FAFC !important;
-             }
+.marketer-table-component .primary-table tr,
+.marketer-table-component .primary-table td,
+.marketer-table-component .primary-table th {
+    border: none !important;
+}
 
-            .primary-table thead tr th:first-child,
-            .primary-table tbody tr td:first-child {
-                border-top-left-radius: 6px;
-                border-bottom-left-radius: 6px;
-                padding-left: 20px !important;
-            }
+.marketer-table-component .primary-table.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #ffffff;
+}
 
-            .primary-table thead tr th:last-child,
-            .primary-table tbody tr td:last-child {
-                border-top-right-radius: 6px;
-                border-bottom-right-radius: 6px;
-            }
-        }
+.marketer-table-component .primary-table.table-striped tbody tr:nth-of-type(even) {
+    background-color: #F8FAFC !important;
+}
+
+.marketer-table-component .primary-table thead tr,
+.marketer-table-component .primary-table tbody tr {
+    border-radius: 6px;
+}
+
+.marketer-table-component .primary-table thead tr {
+    background: #F8FAFC !important;
+}
+
+.marketer-table-component .primary-table thead tr th:first-child,
+.marketer-table-component .primary-table tbody tr td:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    padding-left: 20px !important;
+}
+
+.marketer-table-component .primary-table thead tr th:last-child,
+.marketer-table-component .primary-table tbody tr td:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+
+.mr-2{
+  margin-right: 0.5rem;
+}
 
 
 @media (hover: hover) {
